@@ -1,4 +1,16 @@
 # Claude TTS 設定ファイルのサンプル。
-# ~/.claude/hooks/tts_config にコピーして使う。
-# 1=読み上げON / 0=OFF（tts_toggle.sh で切り替え可能）
+# ~/.claude/hooks/tts_config にコピーして使う（tts_toggle.sh が自動更新）。
+
+# 読み上げ全体のON/OFF（1=ON / 0=OFF）
 TTS_ENABLED=1
+
+# プロジェクト単位の声応答許可モード
+#   all       … 全プロジェクトで読み上げ（既定）
+#   allowlist … ~/.claude/hooks/tts_projects に列挙したプロジェクトのみ読み上げ
+TTS_PROJECT_MODE=all
+
+# AivisSpeech Engine 設定（任意）
+#   AIVIS_PORT    … Engineのポート（既定 10101）
+#   AIVIS_SPEAKER … 話者スタイルID（未指定なら自動選択）
+# AIVIS_PORT=10101
+# AIVIS_SPEAKER=888753760
