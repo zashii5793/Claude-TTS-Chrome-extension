@@ -1,0 +1,4 @@
+# Claude TTS 設定ファイルのサンプル。
+# ~/.claude/hooks/tts_config にコピーして使う。
+# 1=読み上げON / 0=OFF（tts_toggle.sh で切り替え可能）
+TTS_ENABLED=1

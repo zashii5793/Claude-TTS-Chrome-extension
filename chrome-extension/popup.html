@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Claude TTS 設定</title>
+    <style>
+      :root {
+        --bg: #faf9f5;
+        --fg: #1f1d1a;
+        --accent: #d97757;
+        --border: #e3e0d8;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        width: 300px;
+        margin: 0;
+        padding: 16px;
+        font-family: -apple-system, "Hiragino Sans", sans-serif;
+        background: var(--bg);
+        color: var(--fg);
+        font-size: 14px;
+      }
+      h1 {
+        font-size: 15px;
+        margin: 0 0 12px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 14px;
+        gap: 8px;
+      }
+      label {
+        flex-shrink: 0;
+      }
+      select,
+      input[type="range"] {
+        flex: 1;
+        min-width: 0;
+      }
+      select {
+        padding: 4px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: #fff;
+      }
+      .val {
+        width: 36px;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+        color: #666;
+      }
+      /* トグルスイッチ */
+      .switch {
+        position: relative;
+        display: inline-block;
+        width: 44px;
+        height: 24px;
+      }
+      .switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+      .slider {
+        position: absolute;
+        cursor: pointer;
+        inset: 0;
+        background: #ccc;
+        border-radius: 24px;
+        transition: 0.2s;
+      }
+      .slider::before {
+        content: "";
+        position: absolute;
+        height: 18px;
+        width: 18px;
+        left: 3px;
+        bottom: 3px;
+        background: #fff;
+        border-radius: 50%;
+        transition: 0.2s;
+      }
+      input:checked + .slider {
+        background: var(--accent);
+      }
+      input:checked + .slider::before {
+        transform: translateX(20px);
+      }
+      .test-btn {
+        width: 100%;
+        padding: 8px;
+        border: none;
+        border-radius: 8px;
+        background: var(--accent);
+        color: #fff;
+        font-weight: bold;
+        cursor: pointer;
+        margin-top: 4px;
+      }
+      .test-btn:active {
+        opacity: 0.85;
+      }
+      .hint {
+        font-size: 11px;
+        color: #888;
+        margin-top: 10px;
+        line-height: 1.4;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>🔊 Claude TTS</h1>
+
+    <div class="row">
+      <label for="enabled">自動読み上げ</label>
+      <span class="switch">
+        <input type="checkbox" id="enabled" />
+        <span class="slider"></span>
+      </span>
+    </div>
+
+    <div class="row">
+      <label for="voice">音声</label>
+      <select id="voice"></select>
+    </div>
+
+    <div class="row">
+      <label for="rate">速度</label>
+      <input type="range" id="rate" min="0.5" max="2" step="0.1" />
+      <span class="val" id="rateVal">1.0</span>
+    </div>
+
+    <div class="row">
+      <label for="pitch">高さ</label>
+      <input type="range" id="pitch" min="0" max="2" step="0.1" />
+      <span class="val" id="pitchVal">1.0</span>
+    </div>
+
+    <div class="row">
+      <label for="volume">音量</label>
+      <input type="range" id="volume" min="0" max="1" step="0.1" />
+      <span class="val" id="volumeVal">1.0</span>
+    </div>
+
+    <button class="test-btn" id="test">テスト再生</button>
+
+    <p class="hint">
+      claude.ai でClaudeの返答が完了すると、最後のメッセージを自動で読み上げます。設定は即座に反映されます。
+    </p>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

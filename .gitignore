@@ -1,0 +1,4 @@
+.DS_Store
+*.log
+# 個人環境の設定値（サンプルは hooks/tts_config.example を参照）
+tts_config
